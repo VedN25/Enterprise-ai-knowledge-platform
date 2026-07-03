@@ -1,28 +1,113 @@
+"""
+=========================================================
+Application Configuration Module
+=========================================================
+
+Purpose:
+--------
+This file manages all configuration values required
+by the backend application.
+
+It loads values from environment variables (.env)
+and exposes them through a single settings object.
+
+Examples:
+- Project name
+- API version
+- Database URL
+- Secret keys
+- AI provider keys
+
+
+Architecture Flow:
+
+.env file
+
+    ↓
+
+config.py (Settings class)
+
+    ↓
+
+settings object
+
+    ↓
+
+Application files
+
+=========================================================
+"""
+
+
 from pydantic_settings import BaseSettings
 
 
+
 class Settings(BaseSettings):
+
     """
-    Creates a configuration manager.
-    Later handling 
-    Database URL
-    Model Key
-    JWT Secret
-    Redis URL
-    AWS Credentials
+    Central configuration manager.
+
+    BaseSettings automatically reads values from:
+    
+    - Environment variables
+    - .env file
+
+
+    Example:
+
+    .env:
+
+    PROJECT_NAME="Enterprise AI Knowledge Platform"
+
+
+    Access:
+
+    settings.PROJECT_NAME
     """
 
-    PROJECT_NAME: str = "Enterprise AI Knowledge Platform"
 
-    VERSION: str = "1.0.0"
+    # -----------------------------
+    # Application Settings
+    # -----------------------------
 
-    API_PREFIX: str = "/api/v1"
+    PROJECT_NAME: str
 
-    DEBUG: bool = True
+    VERSION: str
+
+    DEBUG: bool
+
+
+    # -----------------------------
+    # API Settings
+    # -----------------------------
+
+    API_PREFIX: str
+
 
 
     class Config:
+
+        """
+        Defines where configuration values
+        should be loaded from.
+        """
+
         env_file = ".env"
+
+
+
+# ------------------------------------------------------
+# Global Settings Object
+# ------------------------------------------------------
+#
+# This object is imported everywhere in the application.
+#
+# Example:
+#
+# from app.core.config import settings
+#
+# print(settings.PROJECT_NAME)
 
 
 settings = Settings()
